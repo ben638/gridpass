@@ -1,0 +1,108 @@
+{
+  "@@locale": "fr",
+  "navScan": "Scanner",
+  "navPredict": "Pronostics",
+  "navPitStop": "Pit stop",
+  "navQuiz": "Quiz F1",
+  "nextQuestion": "Question suivante",
+  "questionProgress": "QUESTION {current} SUR {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "retry": "Réessayer",
+  "quizNoQuestions": "Aucune question disponible.",
+  "quizTitleLine1": "Teste ta",
+  "quizTitleHighlight": "culture F1.",
+  "quizStreak": "SÉRIE",
+  "questionProgress": "QUESTION {current} SUR {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "nextQuestion": "Question suivante",
+
+  "predictTitleLine1": "À toi de",
+  "predictTitleHighlight": "jouer.",
+  "predictRound": "ROUND",
+  "predictSubtitle": "Fais tes choix avant le départ de la course.",
+  "predictRaceWinnerQuestion": "QUI VA REMPORTER LA COURSE ?",
+  "predictConfirmed": "Pronostic enregistré",
+  "predictConfirmAction": "Valider mon choix",
+
+  "pitStopTitleLine1": "Simule ton",
+  "pitStopTitleHighlight": "pit stop.",
+  "pitStopWeatherDry": "SEC",
+  "pitStopSelectedDriver": "PILOTE SÉLECTIONNÉ",
+  "pitStopDnfBeforeLap": "DNF · Abandon avant le tour {lap}",
+  "@pitStopDnfBeforeLap": {
+    "placeholders": {
+      "lap": { "type": "int" }
+    }
+  },
+  "pitStopDriverStatus": "P{position} · Pneu medium · {laps} tours",
+  "@pitStopDriverStatus": {
+    "placeholders": {
+      "position": { "type": "int" },
+      "laps": { "type": "int" }
+    }
+  },
+  "pitStopLapLabel": "ARRÊT AU TOUR {lap}",
+  "@pitStopLapLabel": {
+    "placeholders": {
+      "lap": { "type": "int" }
+    }
+  },
+  "pitStopWindowRisky": "FENÊTRE RISQUÉE",
+  "pitStopWindowGood": "BONNE FENÊTRE",
+  "pitStopWindowLate": "ARRÊT TARDIF",
+  "pitStopTimeLabel": "TEMPS STANDS",
+  "pitStopGapAheadLabel": "ÉCART AVANT",
+  "pitStopTrafficLabel": "TRAFIC",
+  "pitStopTrafficLow": "FAIBLE",
+  "pitStopTrafficHigh": "FORT",
+  "pitStopExitLabel": "SORTIE",
+  "pitStopProjectedExit": "{driverName} ressortirait en P{position}.",
+  "@pitStopProjectedExit": {
+    "placeholders": {
+      "driverName": { "type": "String" },
+      "position": { "type": "int" }
+    }
+  },
+  "pitStopDriverOut": "Pilote hors course",
+  "pitStopCalculateExit": "Calculer la sortie",
+
+  "scanTitleLine1": "Scanne ton",
+  "scanTitleHighlight": "Grand Prix.",
+  "scanCameraError": "Erreur caméra : {code}",
+  "@scanCameraError": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "scanSeasonBadges": "BADGES DE LA SAISON",
+  "scanBadgesUnlockedCount": "{unlocked}/{total} DÉBLOQUÉS",
+  "@scanBadgesUnlockedCount": {
+    "placeholders": {
+      "unlocked": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "scanBadgeUnlockedTitle": "Badge débloqué !",
+  "scanBadgeAlreadyUnlockedTitle": "Badge déjà acquis",
+  "scanInvalidQrTitle": "QR code non reconnu",
+  "scanBadgeAlreadyUnlockedSubtitle": "Tu possèdes déjà le badge {grandPrixName}.",
+  "@scanBadgeAlreadyUnlockedSubtitle": {
+    "placeholders": {
+      "grandPrixName": { "type": "String" }
+    }
+  },
+  "scanInvalidQrSubtitle": "Scanne un QR code officiel GridPass (ex: GRIDPASS:MONACO:2026).",
+  "scanAnotherCode": "Scanner un autre code",
+  "scanBadgeLocked": "Verrouillé"
+}
