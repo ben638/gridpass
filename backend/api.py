@@ -36,21 +36,6 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], a
 def get_openf1_service(request: Request) -> OpenF1Service:
     return request.app.state.openf1
 
-# @app.get("/api/v1/quiz/questions", response_model=list[QuizQuestionOut])
-# def list_quiz_questions(db: sqlite3.Connection = Depends(get_db)) -> list[QuizQuestionOut]:
-#     rows = db.execute("SELECT * FROM quiz_questions ORDER BY id").fetchall()
-#     return [
-#         QuizQuestionOut(
-
-#             category=row["category"],
-#             question=row["question"],
-#             options=json.loads(row["options"]),
-#             correct_index=row["correct_index"],
-#             explanation=row["explanation"],
-#         )
-#         for row in rows
-#     ]
-
 @app.get("/api/v1/quiz/questions", response_model=list[QuizQuestionOut])
 def list_quiz_questions_lang(lang: str = Query(default="fr", description="Code langue ISO (fr, en)"), db: sqlite3.Connection = Depends(get_db)) -> list[QuizQuestionOut]:
     target_lang = lang.lower()[:2]
@@ -80,20 +65,11 @@ def list_badges(db: sqlite3.Connection = Depends(get_db)) -> list[RaceBadgeOut]:
     return [_row_to_badge(row) for row in rows]
 
 
-
 @app.get("/api/v1/pit-stop/telemetry")
-async def get_telemetry(
-    circuit: str = Query(default="monaco", description="Slug ou nom court du circuit"),
-    year: int = Query(default=2026, ge=2023, le=2026),
-    openf1: OpenF1Service = Depends(get_openf1_service),
-)-> list[TelemetryOut]:
+async def get_telemetry(circuit: str = Query(default="monaco", description="Nom du circuit"), year: int = Query(default=2026, ge=2023, le=2026), openf1: OpenF1Service = Depends(get_openf1_service))-> list[TelemetryOut]:
     return await openf1.get_pit_stop_telemetry(circuit=circuit, year=year)
 
 @app.get("/api/v1/drivers")
-async def get_drivers(
-    circuit: str = Query(default="monaco", description="Nom du circuit"),
-    year: int = Query(default=2026, ge=2023, le=2026),
-    openf1: OpenF1Service = Depends(get_openf1_service),
-) -> list[DriverOut]:
+async def get_drivers(circuit: str = Query(default="monaco", description="Nom du circuit"), year: int = Query(default=2026, ge=2023, le=2026), openf1: OpenF1Service = Depends(get_openf1_service)) -> list[DriverOut]:
     return await openf1.get_drivers(circuit=circuit, year=year)
 

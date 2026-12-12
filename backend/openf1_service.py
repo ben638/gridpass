@@ -95,9 +95,8 @@ class OpenF1Service:
 
         session_key = await self._resolve_race_session_key(circuit, year)
 
-        # Appels séquentiels pour rester sous la limite de 3 req/s d'OpenF1
         drivers_raw = await self._get("/drivers", {"session_key": session_key})
-        await asyncio.sleep(0.35)
+        await asyncio.sleep(0.3)
         laps_raw = await self._get("/laps", {"session_key": session_key})
 
         # 1. Infos pilotes

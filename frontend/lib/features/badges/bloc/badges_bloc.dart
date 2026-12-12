@@ -21,7 +21,8 @@ class BadgesBloc extends Bloc<BadgesEvent, BadgesState> {
     emit(state.copyWith(isLoading: true, clearError: true));
     try {
       final badges = await _repository.getBadges();
-      emit(state.copyWith(badges: badges, isLoading: false));    } catch (_) {
+      emit(state.copyWith(badges: badges, isLoading: false));
+    } catch (_) {
       emit(state.copyWith(
         isLoading: false,
         error: 'Impossible de charger les badges.'
